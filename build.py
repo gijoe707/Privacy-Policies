@@ -1,0 +1,134 @@
+# Builds the privacy policy website into site/. Edit the text here, then run: python build.py
+from pathlib import Path
+from html import escape
+
+EMAIL = 'manueljoe@gmail.com'
+PUBLISHER = 'OpenPaper Labs'
+UPDATED = '27 December 2026'
+OUT = Path(__file__).parent / 'site'
+
+def p(*t): return ''.join(f'<p>{x}</p>' for x in t)
+def ul(*t): return '<ul>' + ''.join(f'<li>{x}</li>' for x in t) + '</ul>'
+
+NO_TRACKING = 'The app has no accounts, adverts, analytics or tracking. We run no server that receives your data.'
+BACKUP = 'If backup is turned on in Android, {} may be copied to your Google account under Google\'s terms.'
+OFFLINE = 'The app works on your computer. It does not send your data to us or to anyone else.'
+
+APPS = []
+def app(slug, name, platform, summary, sections):
+    APPS.append((slug, name, platform, summary, sections))
+
+app('openpaper', 'OpenPaper', 'Android and web', 'Practice question papers, written and marked by an AI service you choose.', [
+ ('In short', p(NO_TRACKING, 'What you send to an AI service goes there directly from your device.')),
+ ('What stays on your device', ul("Your AI service key, kept in the device's or browser's protected storage.",
+   'Your settings, papers, answers, uploaded pages and scores. The app does not encrypt these, so anyone who uses the same device or browser profile can see them.')
+   + p(BACKUP.format('your settings, papers and scores') + ' Saved keys and uploaded answer files are left out of that cloud backup.')),
+ ('What is sent to the AI service you choose', p('To write and mark papers, the app sends your key, your paper request, the questions, your written answers and any photos or PDFs you upload for marking. The service handles them under its own terms and privacy policy, and some free plans may use them to improve their models. Do not include names, roll numbers or other personal details.',
+   'Services you can choose include Google, Anthropic, OpenAI, Groq, OpenRouter, Mistral, Cohere, DeepSeek, xAI, Together AI, Fireworks AI, Cerebras, NVIDIA and Cloudflare.')),
+ ('Camera and files', p('The camera or a file is used only when you choose to add an answer page or import a file.')),
+ ('Website', p('The OpenPaper website sets no cookies. The company hosting it may keep ordinary server logs, such as your IP address and the time of a visit.')),
+ ('Deleting your data', p('Delete papers in History and remove a saved key in Settings. Uninstalling the app, or clearing the website\'s data in your browser, removes what is stored there. A copy in your Android backup is managed in your Google account. For data already sent to an AI service, contact that service.')),
+ ('Children', p('AI services set their own age limits. If you are under 18, ask a parent or teacher to set up the key and to agree to your using the app.')),
+])
+
+app('bolimoli', 'BoliMoli', 'Android', 'Children learn letters, sounds and reading aloud in Indian languages.', [
+ ('In short', p(NO_TRACKING, 'The app itself has no permission to use the internet.')),
+ ('What stays on the device', p('Learner profiles, progress and settings are stored on the device.', BACKUP.format('this information'))),
+ ('Microphone and voice', p('The app asks to use the microphone so that a learner can read or say a letter or word and be checked. It listens only during those activities.',
+   'The app checks speech with a model on the device where it can. It also uses the speech recognition service built into the phone or tablet. If that service has no offline support for a language, it may send the audio to its provider, such as Google or the device maker, under that provider\'s privacy policy.',
+   'The released app does not save voice recordings, and we never receive them.')),
+ ('Other services on the device', p('Words are read aloud by the text-to-speech engine on the device. Speech language packs are downloaded by Google Play, under Google\'s terms.')),
+ ('Children', p('The app is made for children to use with a parent or teacher. It asks for no contact details and shows no adverts. Parents can refuse or withdraw the microphone permission in Android settings; activities that need the microphone will then not work.')),
+ ('Deleting data', p('Remove a learner profile in the app, or uninstall the app or clear its storage in Android settings. A copy in your Android backup is managed in your Google account.')),
+])
+
+app('lavender-life', 'Lavender Life', 'Android', 'A study and daily life planner for students.', [
+ ('In short', p(NO_TRACKING, 'The app has no permission to use the internet.')),
+ ('What stays on your device', p('Everything you enter: subjects, chapters and questions; exams and marks; tasks, timetable and reminders; projects and the photos you add to them; diary and other entries; hair-care notes; badges and settings.', BACKUP.format('this information'))),
+ ('Permissions', ul('Notifications and alarms, to show your reminders on time, including after the device restarts.', 'Background audio, to keep playing ambient sounds.')),
+ ('Export and import', p('You can export your data to a file and import it again. The file goes where you choose to save it. Anyone you give it to can read it.')),
+ ('Deleting data', p('Delete items in the app, or uninstall it or clear its storage in Android settings. Delete exported files and Android backups separately.')),
+ ('Children', p('The app collects nothing from its users, so nothing about a child reaches us.')),
+])
+
+app('openarranger', 'OpenArranger', 'Windows, Android tablet and VST3 plugin', 'A software arranger keyboard that plays style files and follows your chords.', [
+ ('In short', p(NO_TRACKING)),
+ ('What stays on your device', p('Your settings, styles, songs, projects and recordings are stored on your computer or tablet. Exported and shared files go where you choose.', BACKUP.format("the app's data"))),
+ ('Permissions on Android', ul('Microphone: only for audio tracks in recording mode, asked for when you arm one.',
+   'Bluetooth: only to find and connect Bluetooth MIDI devices. Android 11 and earlier call this a location permission; the app does not determine your location.',
+   'Local network and notifications: for control by a paired computer, and to keep playing while it is connected.')),
+ ('Assistant control', p('A computer on your local network can control the app after you pair it with a code shown on the device. The connection is encrypted and does not pass through us. If the program on that computer uses an online AI service, what it reads from the app may be sent to that service under its terms.')),
+ ('Deleting data', p('Delete projects and recordings from your Music folder or in the app. On Windows, settings are in %LOCALAPPDATA%\\OpenArranger. On Android, uninstalling removes app settings; files in your Music folder remain until you delete them.')),
+])
+
+def offline(slug, name, platform, summary, extra=''):
+    app(slug, name, platform, summary, [
+     ('In short', p(NO_TRACKING, OFFLINE)),
+     ('What stays on your computer', p('The files you open, create and export, and any settings the app saves.')),
+     ('Deleting data', p('Delete the files and remove the app from your computer.' + extra)),
+    ])
+offline('chord-arranger', 'Chord Arranger', 'Windows', 'Create, arrange and export chord-based music.')
+offline('chordbot-windows', 'Chordbot Windows', 'Windows', 'Create, edit and play chord progressions with MIDI.')
+offline('psr-style-player', 'PSR Style Player', 'Desktop', 'Play, analyse and export keyboard style files.')
+
+app('gmail-whatsapp-actions', 'Gmail to WhatsApp Action Items', 'Runs on your own computer', 'Finds action items in your unread email and sends them to you on WhatsApp.', [
+ ('In short', p('You run this tool yourself with your own Google, Anthropic and messaging accounts. We receive none of your email or other data.')),
+ ('Google account access', p('With your permission the tool uses the Gmail modify scope. It reads unread messages and labels the ones it has handled.')),
+ ('Where data goes', ul("Email text is sent to Anthropic's Claude service to find action items.", 'The action items are sent through the WhatsApp provider you configure, such as Twilio or MessageBird.') + p('Each of these handles data under its own privacy policy. We do not sell Gmail data or use it for advertising or to train models.')),
+ ('What is stored', p('Your sign-in token and service keys are kept in files on your computer. The tool writes progress messages to its console. Protect these files and any saved logs.')),
+ ('Stopping and deleting', p('Stop the tool, delete its token and configuration files, and remove its access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.')),
+])
+
+def business(slug, name, summary, processed, extra=()):
+    app(slug, name, 'Runs in your Databricks workspace', summary, [
+     ('In short', p("The application is installed and run in your organisation's own environment. It does not send your data to us. Your organisation decides what it processes and is responsible for it.")),
+     ('What it processes', p(processed)),
+     *extra,
+     ('Access, retention and deletion', p("Data is stored in your organisation's Databricks workspace and database, under your organisation's access controls and retention rules. To see, correct or delete your data, ask your organisation's administrator.")),
+     ('Support', p('If you send us logs, screenshots or files when asking for help, we use them only to answer you. Remove personal data first.')),
+    ])
+business('mapwright', 'Mapwright', 'Governed source-to-target data mappings for Databricks.',
+ 'Mappings, work orders and approvals; catalogue names, columns, keys, comments and tags; the names or email addresses of signed-in users in audit records. Data checks store counts and hashed keys, not row values.')
+business('enbrex-finops', 'Enbrex FinOps', 'Cost analysis for organisations running Databricks.',
+ 'Usage and billing records, compute information, query history, user names or email addresses, settings and an optional licence key. By default query text is kept only as a fingerprint and a masked snippet.')
+business('sales-compensation', 'Sales Compensation', 'Calculates sales commission from deals, plans and quotas.',
+ 'Names and roles of staff, deals, plans, quotas, commission and pay, approvals and audit records.',
+ [('Optional AI features', p("The built-in assistant is off until an administrator accepts it. It then sends questions, earlier messages and results, which can include pay and names the user may see, to the model provider your organisation chooses. If your organisation allows outside AI clients to connect, data they request reaches that client's provider."))])
+
+CSS = '''body{font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#1d2126;background:#fff}
+h1{font-size:1.8rem;line-height:1.25;margin:.5rem 0}h2{font-size:1.15rem;margin-top:2rem}a{color:#1a5fb4}
+.muted{color:#5b636d}.apps{list-style:none;padding:0}.apps li{padding:.9rem 0;border-bottom:1px solid #d8dde3}
+footer{margin-top:3rem;font-size:.9rem}
+@media(prefers-color-scheme:dark){body{color:#e4e7eb;background:#15181c}a{color:#8ab8ff}.muted{color:#9aa3ad}.apps li{border-color:#333a42}}
+'''
+
+def page(title, body, up=''):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="stylesheet" href="{up}style.css">
+</head>
+<body>
+<main>
+{body}
+</main>
+<footer class="muted">{PUBLISHER} &middot; <a href="mailto:{EMAIL}">{EMAIL}</a></footer>
+</body>
+</html>
+'''
+
+OUT.mkdir(exist_ok=True)
+(OUT / 'style.css').write_text(CSS, encoding='utf-8')
+items = ''.join(f'<li><a href="{s}/index.html">{escape(n)}</a> <span class="muted">({escape(pl)})</span><br>{escape(sm)}</li>' for s, n, pl, sm, _ in APPS)
+(OUT / 'index.html').write_text(page('Privacy policies | ' + PUBLISHER, f'<h1>Privacy policies</h1><p>Choose an app.</p><ul class="apps">{items}</ul>'), encoding='utf-8')
+for slug, name, platform, summary, sections in APPS:
+    contact = p(f'We will post any change on this page with a new date. Questions or requests: <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we use your address and message only to reply.')
+    body = (f'<p><a href="../index.html">All apps</a></p><h1>{escape(name)} privacy policy</h1>'
+            f'<p class="muted">{escape(platform)} &middot; {PUBLISHER} &middot; Last updated {UPDATED}</p><p>{escape(summary)}</p>'
+            + ''.join(f'<h2>{h}</h2>{b}' for h, b in sections + [('Changes and contact', contact)]))
+    (OUT / slug).mkdir(exist_ok=True)
+    (OUT / slug / 'index.html').write_text(page(f'{escape(name)} privacy policy', body, '../'), encoding='utf-8')
+print(len(APPS), 'app pages written to', OUT)

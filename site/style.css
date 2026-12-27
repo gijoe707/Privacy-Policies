@@ -1,0 +1,5 @@
+body{font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#1d2126;background:#fff}
+h1{font-size:1.8rem;line-height:1.25;margin:.5rem 0}h2{font-size:1.15rem;margin-top:2rem}a{color:#1a5fb4}
+.muted{color:#5b636d}.apps{list-style:none;padding:0}.apps li{padding:.9rem 0;border-bottom:1px solid #d8dde3}
+footer{margin-top:3rem;font-size:.9rem}
+@media(prefers-color-scheme:dark){body{color:#e4e7eb;background:#15181c}a{color:#8ab8ff}.muted{color:#9aa3ad}.apps li{border-color:#333a42}}
