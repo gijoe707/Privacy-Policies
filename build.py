@@ -1,11 +1,11 @@
-# Builds the privacy policy website into site/. Edit the text here, then run: python build.py
+# Builds the privacy policy website into docs/. Edit the text here, then run: python build.py
 from pathlib import Path
 from html import escape
 
 EMAIL = 'manueljoe@gmail.com'
 PUBLISHER = 'OpenPaper Labs'
 UPDATED = '27 December 2026'
-OUT = Path(__file__).parent / 'site'
+OUT = Path(__file__).parent / 'docs'
 
 def p(*t): return ''.join(f'<p>{x}</p>' for x in t)
 def ul(*t): return '<ul>' + ''.join(f'<li>{x}</li>' for x in t) + '</ul>'
@@ -99,7 +99,9 @@ CSS = '''body{font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;max-width:44rem;
 h1{font-size:1.8rem;line-height:1.25;margin:.5rem 0}h2{font-size:1.15rem;margin-top:2rem}a{color:#1a5fb4}
 .muted{color:#5b636d}.apps{list-style:none;padding:0}.apps li{padding:.9rem 0;border-bottom:1px solid #d8dde3}
 footer{margin-top:3rem;font-size:.9rem}
-@media(prefers-color-scheme:dark){body{color:#e4e7eb;background:#15181c}a{color:#8ab8ff}.muted{color:#9aa3ad}.apps li{border-color:#333a42}}
+header{border-bottom:2px solid #1a5fb4;padding-bottom:.6rem;margin-bottom:1.5rem}
+.brand{font-size:1.35rem;font-weight:700;text-decoration:none}
+@media(prefers-color-scheme:dark){body{color:#e4e7eb;background:#15181c}a{color:#8ab8ff}header{border-color:#8ab8ff}.muted{color:#9aa3ad}.apps li{border-color:#333a42}}
 '''
 
 def page(title, body, up=''):
@@ -108,14 +110,15 @@ def page(title, body, up=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>{title}{'' if PUBLISHER in title else ' | ' + PUBLISHER}</title>
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>
+<header><a class="brand" href="{up}index.html">{PUBLISHER}</a></header>
 <main>
 {body}
 </main>
-<footer class="muted">{PUBLISHER} &middot; <a href="mailto:{EMAIL}">{EMAIL}</a></footer>
+<footer class="muted">&copy; 2026 {PUBLISHER} &middot; <a href="mailto:{EMAIL}">{EMAIL}</a></footer>
 </body>
 </html>
 '''
