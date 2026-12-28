@@ -15,6 +15,8 @@ BACKUP = 'If backup is turned on in Android, {} may be copied to your Google acc
 OFFLINE = 'The app works on your computer. It does not send your data to us or to anyone else.'
 
 APPS = []
+DATES = {'bolimoli': '28 December 2026'}
+
 def app(slug, name, platform, summary, sections):
     APPS.append((slug, name, platform, summary, sections))
 
@@ -33,13 +35,18 @@ app('openpaper', 'OpenPaper', 'Android and web', 'Practice question papers, writ
 ])
 
 app('bolimoli', 'BoliMoli', 'Android', 'Children learn letters, sounds and reading aloud in Indian languages.', [
- ('In short', p(NO_TRACKING, 'The app itself has no permission to use the internet.')),
- ('What stays on the device', p('Learner profiles, progress and settings are stored on the device.', BACKUP.format('this information'))),
+ ('In short', p(NO_TRACKING, 'The app itself has no permission to use the internet. The speech recognition service on your device may send a child\'s voice online, as described under "Microphone and voice".')),
+ ('What stays on the device', p('The name or nickname typed for each learner, the picture chosen, stars, finished activities, streak, learning time, daily goal and language choices are stored on the device. A nickname is enough.',
+   'Text typed or pasted into "Read your own text" is not saved as part of a learner\'s progress. The app reads the clipboard only when the paste button is pressed.',
+   BACKUP.format('the stored information'))),
  ('Microphone and voice', p('The app asks to use the microphone so that a learner can read or say a letter or word and be checked. It listens only during those activities.',
-   'The app checks speech with a model on the device where it can. It also uses the speech recognition service built into the phone or tablet. If that service has no offline support for a language, it may send the audio to its provider, such as Google or the device maker, under that provider\'s privacy policy.',
+   'For many single letters the app first compares the sound itself on the device. For words and sentences, and when that check does not apply, it uses the speech recognition service built into the phone or tablet.',
+   'On phones that can run it, a parent can download a language. Speech in that language is then checked on the device and is not sent anywhere.',
+   'Without a downloaded language, if the device\'s speech service cannot work offline for that language, it may send the audio to its provider, such as Google or the device maker, under that provider\'s privacy policy (for Google, <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>).',
    'The released app does not save voice recordings, and we never receive them.')),
- ('Other services on the device', p('Words are read aloud by the text-to-speech engine on the device. Speech language packs are downloaded by Google Play, under Google\'s terms.')),
- ('Children', p('The app is made for children to use with a parent or teacher. It asks for no contact details and shows no adverts. Parents can refuse or withdraw the microphone permission in Android settings; activities that need the microphone will then not work.')),
+ ('Other services on the device', p('Words are read aloud by the text-to-speech engine on the device, which has its own privacy policy. Speech language downloads are delivered by Google Play, under Google\'s terms. They can be deleted in the parent dashboard.')),
+ ('Sharing', p('"Share report" lets a parent send a short progress report with the learner\'s name, streak, letters learned, completion and minutes. The parent sees it first and chooses where to send it. The app chosen then handles it.')),
+ ('Children', p('The app is made for children to use with a parent or teacher. It asks for no contact details and shows no adverts. Parents can refuse or withdraw the microphone permission in Android settings; a learner can then use the "I said it!" button instead.')),
  ('Deleting data', p('Remove a learner profile in the app, or uninstall the app or clear its storage in Android settings. A copy in your Android backup is managed in your Google account.')),
 ])
 
@@ -131,7 +138,7 @@ items = ''.join(f'<li><a href="{s}/index.html">{escape(n)}</a> <span class="mute
 for slug, name, platform, summary, sections in APPS:
     contact = p(f'We will post any change on this page with a new date. Questions or requests: <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we use your address and message only to reply.')
     body = (f'<p><a href="../index.html">All apps</a></p><h1>{escape(name)} privacy policy</h1>'
-            f'<p class="muted">{escape(platform)} &middot; {PUBLISHER} &middot; Last updated {UPDATED}</p><p>{escape(summary)}</p>'
+            f'<p class="muted">{escape(platform)} &middot; {PUBLISHER} &middot; Last updated {DATES.get(slug, UPDATED)}</p><p>{escape(summary)}</p>'
             + ''.join(f'<h2>{h}</h2>{b}' for h, b in sections + [('Changes and contact', contact)]))
     (OUT / slug).mkdir(exist_ok=True)
     (OUT / slug / 'index.html').write_text(page(f'{escape(name)} privacy policy', body, '../'), encoding='utf-8')
