@@ -15,7 +15,7 @@ BACKUP = 'If backup is turned on in Android, {} may be copied to your Google acc
 OFFLINE = 'The app works on your computer. It does not send your data to us or to anyone else.'
 
 APPS = []
-DATES = {'bolimoli': '28 December 2026'}
+DATES = {'bolimoli': '2 January 2027'}
 
 def app(slug, name, platform, summary, sections):
     APPS.append((slug, name, platform, summary, sections))
@@ -36,18 +36,21 @@ app('openpaper', 'OpenPaper', 'Android and web', 'Practice question papers, writ
 
 app('bolimoli', 'BoliMoli', 'Android', 'Children learn letters, sounds and reading aloud in Indian languages.', [
  ('In short', p(NO_TRACKING, 'The app itself has no permission to use the internet. The speech recognition service on your device may send a child\'s voice online, as described under "Microphone and voice".')),
- ('What stays on the device', p('The name or nickname typed for each learner, the picture chosen, stars, finished activities, streak, learning time, daily goal and language choices are stored on the device. A nickname is enough.',
+ ('What stays on the device', p('The name or nickname typed for each learner, the picture chosen, stars, finished activities, streak, learning time, daily goal and language choices are stored on the device, as are any goals and rewards a parent types in and the app settings. A nickname is enough.',
    'Text typed or pasted into "Read your own text" is not saved as part of a learner\'s progress. The app reads the clipboard only when the paste button is pressed.',
-   BACKUP.format('the stored information'))),
- ('Microphone and voice', p('The app asks to use the microphone so that a learner can read or say a letter or word and be checked. It listens only during those activities.',
+   BACKUP.format('the stored information') + ' Voice recordings are left out of that cloud backup and of transfers to a new phone.')),
+ ('Microphone and voice', p('The app asks to use the microphone so that a learner can read or say a letter or word and be checked. It listens only during those activities, and while someone makes a recording described below.',
    'For many single letters the app first compares the sound itself on the device. For words and sentences, and when that check does not apply, it uses the speech recognition service built into the phone or tablet.',
    'On phones that can run it, a parent can download a language. Speech in that language is then checked on the device and is not sent anywhere.',
    'Without a downloaded language, if the device\'s speech service cannot work offline for that language, it may send the audio to its provider, such as Google or the device maker, under that provider\'s privacy policy (for Google, <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>).',
-   'The released app does not save voice recordings, and we never receive them.')),
+   'Speech checking does not save voice recordings.')),
+ ('Voice recordings', p('The app saves a voice recording only when someone chooses to make one in the parent dashboard: a short family cheer, which is played after a lesson, or a reading keepsake, which is a recording of a child reading (one for each learner).',
+   'Recordings are kept on the device. We never receive them. A keepsake leaves the device only when a grown-up answers a sum and then chooses where to send it.')),
  ('Other services on the device', p('Words are read aloud by the text-to-speech engine on the device, which has its own privacy policy. Speech language downloads are delivered by Google Play, under Google\'s terms. They can be deleted in the parent dashboard.')),
- ('Sharing', p('"Share report" lets a parent send a short progress report with the learner\'s name, streak, letters learned, completion and minutes. The parent sees it first and chooses where to send it. The app chosen then handles it.')),
+ ('Sharing', p('"Share report" lets a parent send a short progress report with the learner\'s name, streak, letters learned, completion and minutes. The parent sees it first and chooses where to send it. The app chosen then handles it.',
+   'A parent can also share a reading keepsake: the recording, with a picture card showing the learner\'s name and the date. Worksheets and certificates, which may show the learner\'s name, can be printed or shared. The app or print service chosen then handles them.')),
  ('Children', p('The app is made for children to use with a parent or teacher. It asks for no contact details and shows no adverts. Parents can refuse or withdraw the microphone permission in Android settings; a learner can then use the "I said it!" button instead.')),
- ('Deleting data', p('Remove a learner profile in the app, or uninstall the app or clear its storage in Android settings. A copy in your Android backup is managed in your Google account.')),
+ ('Deleting data', p('In the app, a recorded cheer or keepsake can be deleted by itself. Removing a learner profile also deletes that learner\'s keepsake, and "Delete all data" removes profiles, progress and all recordings. You can also uninstall the app or clear its storage in Android settings. Copies already shared are not deleted. A copy in your Android backup is managed in your Google account.')),
 ])
 
 app('lavender-life', 'Lavender Life', 'Android', 'A study and daily life planner for students.', [
